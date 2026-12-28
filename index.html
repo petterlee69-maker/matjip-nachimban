@@ -694,7 +694,7 @@ claude-share{--claude-color:#fff;flex:none}
 </style>
 <header><h1>맛집 나침반</h1>
 <input id="q" type="search" placeholder="식당, 메뉴, 주소 검색" aria-label="검색">
-<div class="tabs"><button id="tfind" aria-pressed="true">맛집</button><button id="tcafe" aria-pressed="false">카페</button><button id="thome" aria-pressed="false">마이 홈</button></div>
+<div class="tabs"><button id="tfind" aria-pressed="true">맛집</button><button id="tcafe" aria-pressed="false">카페</button><button id="trank" aria-pressed="false" hidden>순위</button><button id="thome" aria-pressed="false">마이 홈</button></div>
 <claude-share></claude-share></header>
 
 <style>
@@ -715,7 +715,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(330px,420px) 
 .me{border-radius:50%;background:#1769d2;border:3px solid #fff;box-shadow:0 0 0 7px #1769d244}
 .nm{background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-weight:500;font-size:13px;padding:0 4px!important;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 4px var(--land)}.nm::before{display:none!important}
 .rg{color:var(--sub);font-size:13px;white-space:nowrap;text-align:center;pointer-events:none}
-@media(max-width:699px){main{grid-template:minmax(0,38%) minmax(0,1fr)/minmax(0,1fr)}#mapbox{order:-1}#side{border:0}h1{font-size:25px;flex:1}.tabs button{padding:0 9px;font-size:15px}#q{order:3;flex-basis:100%}main.det{grid-template-rows:minmax(0,24%) minmax(0,1fr)}main.picking{grid-template-rows:minmax(0,72%) minmax(0,1fr)}}
+@media(max-width:699px){main{grid-template:minmax(0,38%) minmax(0,1fr)/minmax(0,1fr)}#mapbox{order:-1}#side{border:0}h1{font-size:25px;flex:1}.tabs button{padding:0 9px;font-size:15px}#q{order:3;flex-basis:100%}.fb h1{font-size:22px}.fb .tabs button{padding:0 7px;font-size:14px}.fb header{padding-inline:10px;gap:8px}main.det{grid-template-rows:minmax(0,24%) minmax(0,1fr)}main.picking{grid-template-rows:minmax(0,72%) minmax(0,1fr)}}
 </style>
 <style>
 #filt{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;flex:none}
@@ -766,6 +766,10 @@ dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 8px;margin:0}dt
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.kpi button{padding:8px 2px;font-size:14px;line-height:1.3}.kpi b{display:block;font:400 32px/1 "Do Hyeon",sans-serif}.kpi [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px!important;background:var(--soft);padding:10px 12px;border-radius:10px}.chk input{width:22px;min-height:22px;accent-color:var(--red);flex:none}
 .rk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-top:1px solid var(--line)}.rk:first-child{border:0}.rk>.no{font:400 40px/1 "Do Hyeon",sans-serif;color:var(--redt);text-align:center}.rk h4{margin:0;font-size:18px}.rk .act{margin-top:8px;flex-wrap:wrap}.rk .act>*{padding:0 14px}.rk a.src{color:var(--redt)}
+.lv{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 6px;background:var(--soft);color:var(--redt)}.lv4,.lv5{background:var(--yel);color:#3a0d09}
+.pg{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}.pg i{display:block;height:100%;background:var(--red)}
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.like[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .act{display:flex;gap:6px}
 .stars{border:0;padding:0;margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .stars span{flex:none}.stars div{display:flex}
@@ -14848,9 +14852,11 @@ return maplibregl$1;
     };
 
 }));</script>
+<script src="firebase-app.js"></script><script src="firebase-auth.js"></script><script src="firebase-firestore.js"></script><script>window.FIRE_CFG={"apiKey":"AIzaSyC3LT_as9X2cLsHu5a6dazWPXC0gJzS_qY","authDomain":"gen-lang-client-0318950813.firebaseapp.com","projectId":"gen-lang-client-0318950813","storageBucket":"gen-lang-client-0318950813.firebasestorage.app","messagingSenderId":"785695373001","appId":"1:785695373001:web:1fd9c55ee695bb1e637f18"}</script>
 <script>
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FB=!!window.FIRE_CFG;if(FB){document.body.classList.add('fb');$('trank').hidden=false}
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('mj.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('mj.'+k,JSON.stringify(v));return true}catch{return false}}};
 const ALONE=!!$('d-places');           // GPS용 단독 파일이면 true
 const AX=[['taste','맛'],['price','가격'],['kind','친절'],['clean','청결']];
@@ -14913,7 +14919,7 @@ function endPick(){pickCb=null;$('pick').hidden=$('cross').hidden=true;$('here')
 $('pickno').onclick=endPick;$('pickok').onclick=()=>{const c=map.getCenter(),f=pickCb;endPick();f?.(c)};
 const manual=why=>pick(why+' 지도를 움직여 파란 표시를 지금 있는 곳에 맞추세요.',c=>setRef(c.lat,c.lng,'지정한 위치'));
 /* 정밀 GPS: 위성·통신·와이파이 신호를 함께 쓰고, 오차 크기로 가중해 튀는 값을 줄인다 */
-let kf=null,ring=null,follow=true,t0=0,locked=false;
+let kf=null,ring=null,follow=true,t0=0,locked=false,net=0;
 function fix(p){const {latitude:a,longitude:o,accuracy:c,speed:v}=p.coords,t=p.timestamp||Date.now();
  if(kf&&c>200&&kf.acc<60&&t-kf.t<30000)return;
  if(!kf||t-kf.t>60000||km(kf.lat,kf.lng,a,o)*1000>Math.max(300,(kf.acc+c)*3)&&c<=100)kf={lat:a,lng:o,v:c*c};
@@ -14924,15 +14930,18 @@ function fix(p){const {latitude:a,longitude:o,accuracy:c,speed:v}=p.coords,t=p.t
  if(!locked||km(ref.lat,ref.lng,kf.lat,kf.lng)>.03){const f=!locked;locked=true;setRef(kf.lat,kf.lng,'현재 위치',f&&mode!=='detail');if(f)map.setView([kf.lat,kf.lng],c<=100?16:14)}
  if(follow&&mode==='list'&&!map.getBounds().pad(-.3).contains([kf.lat,kf.lng]))map.panTo([kf.lat,kf.lng])}
 function startGps(quiet){if(watch!=null)navigator.geolocation.clearWatch(watch);locked=false;follow=true;kf=null;if(!quiet){$('gps').hidden=false;$('gps').textContent='GPS 신호를 잡는 중입니다'}
- watch=navigator.geolocation.watchPosition(p=>{LS.set('gps',1);fix(p)},e=>{if(kf){$('gps').textContent='GPS 신호가 약합니다. 마지막 위치를 보여드립니다';return}
-  if(e.code===3&&t0++<1)return;$('gps').hidden=true;navigator.geolocation.clearWatch(watch);watch=null;if(!quiet)manual(e.code===1?'위치 권한이 꺼져 있습니다. 휴대폰 설정에서 위치를 허용해 주세요.':'위치 신호를 찾지 못했습니다.')},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+ /* 와이파이·기지국 신호로 먼저 대략 위치를 잡고, GPS가 잡히면 정밀 위치로 바뀐다 */
+ net=0;navigator.geolocation.getCurrentPosition(p=>{if(!kf){net=1;LS.set('gps',1);fix(p)}},()=>{net=-1},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+ watch=navigator.geolocation.watchPosition(p=>{LS.set('gps',1);net=0;fix(p)},e=>{if(kf){$('gps').textContent=net===1?'GPS가 안 잡혀 와이파이·통신 신호로 찾은 위치입니다 · 오차 약 '+(kf.acc<1000?Math.round(kf.acc)+'m':(kf.acc/1000).toFixed(1)+'km'):'GPS 신호가 약합니다. 마지막 위치를 보여드립니다';return}
+  if(e.code!==1&&t0++<2)return;$('gps').hidden=true;navigator.geolocation.clearWatch(watch);watch=null;if(!quiet)manual(e.code===1?'위치 권한이 꺼져 있습니다. 휴대폰 설정에서 위치를 허용해 주세요.':'위치 신호를 찾지 못했습니다.')},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
 map.on('dragstart',()=>follow=false);
 $('here').onclick=()=>{if(!navigator.geolocation||!ALONE)return manual('이 화면에서는 GPS를 쓸 수 없습니다.');
  if(watch!=null&&gps){follow=true;setRef(gps.lat,gps.lng,'현재 위치',false);map.setView([gps.lat,gps.lng],Math.max(16,map.getZoom()));return}t0=0;startGps()};
 document.addEventListener('visibilitychange',()=>{if(watch==null)return;if(!document.hidden){const l=locked;startGps(true);locked=l&&!!gps}});
 
 /* 검색·목록 */
-function calc(){stats=new Map();for(const r of reviews){let s=stats.get(r.pid);if(!s)stats.set(r.pid,s={n:0,sum:0,ax:{},menu:new Map()});s.n++;s.sum+=+r.overall||0;for(const [k] of AX)if(r[k]){(s.ax[k]??=[]).push(+r[k])}
+function calc(){calc0();if(FB)for(const [id,a] of aggs){const s=stats.get(id)||{ax:{},menu:new Map()};if(a.n>0)stats.set(id,{...s,n:a.n,avg:a.ws/a.wn,score:a.score});else stats.delete(id)}}
+function calc0(){stats=new Map();for(const r of reviews){let s=stats.get(r.pid);if(!s)stats.set(r.pid,s={n:0,sum:0,ax:{},menu:new Map()});s.n++;s.sum+=+r.overall||0;for(const [k] of AX)if(r[k]){(s.ax[k]??=[]).push(+r[k])}
   for(const m of Array.isArray(r.menus)?r.menus:[]){const k=String(m.name||'').trim();if(!k)continue;const x=s.menu.get(k)||{n:0,sum:0,price:''};if(m.score){x.n++;x.sum+=+m.score}if(m.price)x.price=m.price;s.menu.set(k,x)}}
  for(const s of stats.values())s.avg=s.sum/s.n}
 function run(){
@@ -14944,8 +14953,8 @@ function run(){
   if(w.length){const h=(p.n+' '+p.m+' '+p.a+' '+(p.good?p.good[0]:'')).toLowerCase();if(!w.every(x=>h.includes(x)))continue}
   p.d=km(ref.lat,ref.lng,p.lat,p.lng);a.push(p)}
  const v=p=>stats.get(p.id),near=R?a.filter(p=>p.d<=R):a;
- near.sort((x,y)=>(so==='r'?(v(y)?.avg||0)-(v(x)?.avg||0):so==='n'?(v(y)?.n||0)-(v(x)?.n||0):so==='gr'?(x.sd+x.sg).localeCompare(y.sd+y.sg,'ko'):so==='gc'?ALLC.indexOf(x.c)-ALLC.indexOf(y.c):0)||x.d-y.d);
- result=near;result.all=a;
+ near.sort((x,y)=>(so==='r'?(v(y)?.score??v(y)?.avg??0)-(v(x)?.score??v(x)?.avg??0):so==='n'?(v(y)?.n||0)-(v(x)?.n||0):so==='gr'?(x.sd+x.sg).localeCompare(y.sd+y.sg,'ko'):so==='gc'?ALLC.indexOf(x.c)-ALLC.indexOf(y.c):0)||x.d-y.d);
+ result=near;result.all=a;if(FB)needAgg(near);
  $('count').textContent=(SD?(SG||SD)+(w.length?' 검색 결과 ':' '):w.length?'전국 검색 결과 ':ref.label+' 주변 ')+near.length.toLocaleString()+'곳';
  const G=so==='gr'?p=>p.sd+(p.sg!==p.sd?' '+p.sg:''):so==='gc'?p=>p.c:null,gn={};if(G)near.forEach(p=>gn[G(p)]=(gn[G(p)]||0)+1);let last='';
  $('rows').innerHTML=near.slice(0,shown).map(p=>{const g=G?.(p),h=g&&g!==last?`<div class="gh"><span>${esc(g)}</span><span>${gn[g]}곳</span></div>`:'';last=g;return h+row(p)}).join('')||`<p style="padding:20px 14px">조건에 맞는 곳이 없습니다. 반경을 넓히거나 조건을 풀어 보세요.</p>`;
@@ -14974,7 +14983,7 @@ $('sido').onchange=()=>{fillSg();goRg()};$('sgg').onchange=goRg;
 
 /* 상세 */
 function close(){cur=null;mode='list';back='list';homeSet=null;tabs();$('detail').hidden=true;$('list').hidden=false;$('list').style.display='contents';document.querySelector('main').classList.remove('det');drawMap()}
-const tabs=()=>{$('thome').setAttribute('aria-pressed',back==='home');for(const [i,k] of [['tfind','food'],['tcafe','cafe']])$(i).setAttribute('aria-pressed',back!=='home'&&top_===k)};
+const tabs=()=>{$('thome').setAttribute('aria-pressed',back==='home');$('trank').setAttribute('aria-pressed',back==='rank');for(const [i,k] of [['tfind','food'],['tcafe','cafe']])$(i).setAttribute('aria-pressed',back!=='home'&&back!=='rank'&&top_===k)};
 const goTop=k=>{if(top_!==k){top_=k;cat='전체';only='';shown=40;recs=null;recAb?.abort();$('cats').scrollLeft=0}words();chips();close();run()};
 const words=()=>{const c=top_==='cafe';$('q').placeholder=c?'카페, 메뉴, 주소 검색':'식당, 메뉴, 주소 검색';$('add').textContent=c?'카페 추가':'맛집 추가';recBtn()};
 $('tfind').onclick=()=>goTop('food');$('tcafe').onclick=()=>goTop('cafe');$('thome').onclick=()=>home(true);
@@ -14991,25 +15000,25 @@ function home(zoom){
  else{const G=hBy==='r'?p=>p.sd+(p.sg!==p.sd?' '+p.sg:''):p=>p.c,m=new Map();set.sort((a,b)=>a.d-b.d).forEach(p=>(m.get(G(p))||m.set(G(p),[]).get(G(p))).push(p));
   body='<div class="flat">'+[...m].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')).map(([g,a])=>`<div class="gh"><span>${esc(g)}</span><span>${a.length}곳</span></div>`+a.map(row).join('')).join('')+'</div>'}
  const y=zoom?0:$('detail').scrollTop;
- panel(`<div><h2>마이 홈</h2><p style="margin-bottom:12px">${N.visit?`전국 ${sd}개 시도에서 맛집 ${N.visit}곳을 다녀왔습니다.${avg?` 내 평균 평점은 ${avg.toFixed(1)}점입니다.`:''}`:'다녀온 맛집과 내 리뷰를 한곳에 모아 둡니다.'}</p><div class="kpi">${Object.keys(T).map(k=>`<button data-h="${k}" aria-pressed="${k===hTab}"><b>${N[k]}</b>${T[k]}</button>`).join('')}</div><button data-h="rep" aria-pressed="${hTab==='rep'}" class="${RN?'pri':''}" style="width:100%;margin-top:8px">폐업·이전 신고 관리${RN?' · 확인할 신고 '+RN+'건':edits.length?' · 수정 '+edits.length+'곳':''}</button></div>
+ panel(`${FB?account():''}<div><h2>마이 홈</h2><p style="margin-bottom:12px">${N.visit?`전국 ${sd}개 시도에서 맛집 ${N.visit}곳을 다녀왔습니다.${avg?` 내 평균 평점은 ${avg.toFixed(1)}점입니다.`:''}`:'다녀온 맛집과 내 리뷰를 한곳에 모아 둡니다.'}</p><div class="kpi">${Object.keys(T).map(k=>`<button data-h="${k}" aria-pressed="${k===hTab}"><b>${N[k]}</b>${T[k]}</button>`).join('')}</div><button data-h="rep" aria-pressed="${hTab==='rep'}" class="${RN?'pri':''}" style="width:100%;margin-top:8px">폐업·이전 신고 관리${RN?' · 확인할 신고 '+RN+'건':edits.length?' · 수정 '+edits.length+'곳':''}</button></div>
  ${hTab==='rep'?body:N[hTab]?(hTab==='rev'?'':`<div class="chips" style="padding-block:10px"><button data-by="r" aria-pressed="${hBy==='r'}">지역별</button><button data-by="c" aria-pressed="${hBy==='c'}">음식 종류별</button></div>`)+body:`<div style="border:0"><p>${E[hTab]}</p></div>`}`);
  $('detail').scrollTop=y;if(zoom&&set.length)fit(set);else drawMap()}
-const rev=(r,pl)=>`<div class="rev">${pl?`<button data-o="${esc(r.pid)}" style="font-weight:700;font-size:16px">${esc(byId.get(r.pid)?.n||r.pname)}</button><br>`:`<b>${esc(who(r))}</b> `}<span class="st">${star(+r.overall||0)}</span> <span class="sub">${esc(r.date||'')} 방문${r.near?' · 현장에서 작성':''}${r.secret?' · 나만 보기':''}</span>${r.text?`<p>${esc(r.text)}</p>`:''}${(Array.isArray(r.menus)?r.menus:[]).map(m=>`<span class="tag">${esc(m.name)}${m.score?' ★'+esc(m.score):''}</span>`).join('')}${r.uid===me?`<div style="margin-top:6px"><button data-a="edit" data-r="${esc(r.id)}">고치기</button><button data-a="del" data-r="${esc(r.id)}">삭제</button></div>`:''}</div>`;
+const rev=(r,pl)=>`<div class="rev">${pl?`<button data-o="${esc(r.pid)}" style="font-weight:700;font-size:16px">${esc(byId.get(r.pid)?.n||r.pname)}</button><br>`:`<b>${esc(who(r))}</b> `}<span class="st">${star(+r.overall||0)}</span> ${FB&&r.lv?lvTag(r.lv):''} <span class="sub">${esc(r.date||'')} 방문${r.near?' · 현장에서 작성':''}${r.secret?' · 나만 보기':''}</span>${r.text?`<p>${esc(r.text)}</p>`:''}${(Array.isArray(r.menus)?r.menus:[]).map(m=>`<span class="tag">${esc(m.name)}${m.score?' ★'+esc(m.score):''}</span>`).join('')}${FB&&!r.secret&&r.uid!==me?`<div style="margin-top:6px"><button class="like" data-a="like" data-r="${esc(r.id)}" aria-pressed="${!!liked.get(r.id+r.ts)}">공감 ${+r.lk||0}</button>${admin?`<button data-a="admdel" data-r="${esc(r.id)}">관리자 삭제</button>`:`<button data-a="flag" data-r="${esc(r.id)}">신고</button>`}</div>`:FB&&!r.secret&&r.lk?`<div class="sub">공감 ${+r.lk}개 받음</div>`:''}${r.uid===me?`<div style="margin-top:6px"><button data-a="edit" data-r="${esc(r.id)}">고치기</button><button data-a="del" data-r="${esc(r.id)}">삭제</button></div>`:''}</div>`;
 const star=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
-const who=r=>r.uid===me?'나':names[r.uid]?.name||'다른 방문자';
+const who=r=>r.uid===me?'나':r.name||names[r.uid]?.name||'다른 방문자';
 function open(id,keep){const p=byId.get(id);if(!p)return;const was=cur;cur=p;mode='detail';p.d=km(ref.lat,ref.lng,p.lat,p.lng);
- const s=stats.get(id),rs=reviews.filter(r=>r.pid===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const s=stats.get(id),rs=reviews.filter(r=>r.pid===id).sort((a,b)=>(b.lk||0)-(a.lk||0)||(b.w||0)-(a.w||0)||(b.ts||0)-(a.ts||0));if(FB&&!keep)loadPlace(id);
  const ms=new Map();p.m.split(/\s*[\/,]\s*/).filter(Boolean).forEach(m=>ms.set(m,{n:0,sum:0,price:''}));
  if(p.good&&p.good[0]&&p.good[0]!=='-')ms.set(p.good[0],{n:0,sum:0,price:p.good[1]});
  s?.menu.forEach((x,k)=>ms.set(k,{...x,price:x.price||ms.get(k)?.price||''}));
  const y=keep?$('detail').scrollTop:0;
- panel(`<div class="top"><button data-a="back">${back==='home'?'마이 홈으로':back==='rec'?'추천 순위로':'목록으로'}</button><div class="act"><button data-a="visit" aria-pressed="${isV(id)}">${isV(id)?'✓ 가본 곳':'가봤어요'}</button><button data-a="fav" aria-pressed="${favs.has(id)}">${favs.has(id)?'찜 해제':'찜하기'}</button></div></div>
+ panel(`<div class="top"><button data-a="back">${back==='home'?'마이 홈으로':back==='rank'?'순위로':back==='rec'?'추천 순위로':'목록으로'}</button><div class="act"><button data-a="visit" aria-pressed="${isV(id)}">${isV(id)?'✓ 가본 곳':'가봤어요'}</button><button data-a="fav" aria-pressed="${favs.has(id)}">${favs.has(id)?'찜 해제':'찜하기'}</button></div></div>
  <div><h2>${esc(p.n)}</h2><p>${s?`<span class="st">★ ${s.avg.toFixed(1)}</span> 리뷰 ${s.n}개 · `:''}${esc(p.c)} · ${esc(ref.label)}에서 직선 ${fd(p.d)}</p>${tags(p)}</div>
  ${p.st==='closed'?`<div class="nav"><h3>폐업한 곳입니다</h3><p>${esc(p.when||'')}${p.when?' 폐업으로 ':''}신고되어 목록과 지도에서 뺐습니다. 다시 영업하면 아래 신고 버튼으로 되돌릴 수 있습니다.</p></div>`:''}${p.olda?`<div><p>이전한 곳입니다${p.when?' ('+esc(p.when)+')':''}. 예전 주소: ${esc(p.olda)}</p></div>`:''}${reports.some(r=>r.pid===id)?'<div><p>이 가게에 확인을 기다리는 신고가 있습니다.</p></div>':''}
  <div class="nav" ${p.st==='closed'?'hidden':''}><h3>바로 찾아가기</h3><div class="g"><a class="b pri" ${navA(p,'kakao')}>카카오맵 길안내</a><a class="b" ${navA(p,'tmap')}>T맵</a><a class="b" ${navA(p,'naver')}>네이버지도</a></div></div>
  <div><h3>메뉴</h3>${[...ms].map(([k,x])=>`<div class="menu"><span>${esc(k)}${x.n?` <span class="st">★ ${(x.sum/x.n).toFixed(1)}</span> <span class="sub">(${x.n})</span>`:''}</span><b>${esc(won(x.price))}</b></div>`).join('')||'<p class="sub">등록된 메뉴가 없습니다. 리뷰에 드신 메뉴를 적으면 여기에 나옵니다.</p>'}</div>
  <div><dl><dt>주소</dt><dd>${esc(p.a||'미등록')}</dd>${p.o?`<dt>영업시간</dt><dd>${esc(p.o)}</dd>`:''}${p.r?`<dt>쉬는 날</dt><dd>${esc(p.r)}</dd>`:''}${p.t?`<dt>전화</dt><dd>${/^[\d-]+$/.test(p.t)?`<a href="tel:${p.t}" style="color:var(--redt)">${p.t}</a>`:esc(p.t)}</dd>`:''}</dl><button data-a="report" style="width:100%;margin-top:12px">폐업·이전·정보 변경 신고</button></div>
- <div><h3>방문자 평점</h3>${s?`<div class="score"><div><div class="big">${s.avg.toFixed(1)}</div><span class="st">${star(s.avg)}</span></div><div>${AX.map(([k,n])=>{const a=s.ax[k],v=a?a.reduce((x,y)=>x+y)/a.length:0;return `<div class="bar"><span>${n}</span><i style="--w:${v*20}%"></i><b>${v?v.toFixed(1):'-'}</b></div>`}).join('')}</div></div>`:'<p>아직 평점이 없습니다. 다녀오셨다면 첫 평점을 남겨 주세요.</p>'}
+ <div><h3>${FB?'전국 회원 평균 평점':'방문자 평점'}</h3>${s?`<div class="score"><div><div class="big">${s.avg.toFixed(1)}</div><span class="st">${star(s.avg)}</span></div><div>${AX.map(([k,n])=>{const a=s.ax[k],v=a?a.reduce((x,y)=>x+y)/a.length:0;return `<div class="bar"><span>${n}</span><i style="--w:${v*20}%"></i><b>${v?v.toFixed(1):'-'}</b></div>`}).join('')}</div></div>`:'<p>아직 평점이 없습니다. 다녀오셨다면 첫 평점을 남겨 주세요.</p>'}
  <button class="pri" data-a="write" style="width:100%;margin-top:14px">방문 평점과 리뷰 쓰기</button></div>
  <div style="border:0"><h3>리뷰 ${rs.length}개</h3>${rs.map(r=>rev(r)).join('')}
  ${p.user&&p.uid===me?'<button data-a="delplace">등록한 식당 삭제</button>':''}</div>`);
@@ -15077,7 +15086,7 @@ async function recommend(){
  rank()}
 function rank(){for(const i of [...recs.items,...recs.extra]){const w=i.web||{r:0,n:0},o=i.p?own(i.p):{r:0,n:0},wn=i.web?Math.max(1,w.n):0,n=wn+o.n;i.s=n?bay((w.r*wn+o.r*o.n)/n,n):0}
  recs.items.sort((a,b)=>b.s-a.s);recs.extra.sort((a,b)=>b.s-a.s);if(mode==='rec')showRec();else toast('별점 추천이 준비됐습니다. 목록에서 별점 추천 결과 보기를 누르세요.');recBtn()}
-const recBtn=()=>{$('rec').textContent=recs&&recs.state!=='wait'?'별점 추천 결과 보기':recs?'별점을 찾는 중 · 보기':'인터넷 별점으로 '+(top_==='cafe'?'카페':'맛집')+' 추천받기'};
+const recBtn=()=>{if(FB)return $('rec').textContent='전국 회원 평점 순위로 추천받기';$('rec').textContent=recs&&recs.state!=='wait'?'별점 추천 결과 보기':recs?'별점을 찾는 중 · 보기':'인터넷 별점으로 '+(top_==='cafe'?'카페':'맛집')+' 추천받기'};
 const webLine=w=>`<div><span class="st">★ ${w.r.toFixed(1)}</span> ${w.n?`리뷰 ${w.n.toLocaleString()}개 · `:'리뷰 수 모름 · '}<a class="src" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.src)}</a></div>${w.why?`<div>${esc(w.why)}</div>`:''}`;
 function showRec(){cur=null;mode='rec';back='rec';tabs();homeSet=recs.items.map(i=>i.p);const st=recs.state,A=recs.items.filter(i=>i.s),B=recs.items.filter(i=>!i.s);
  const item=(i,k)=>`<div class="rk"><div class="no">${k||''}</div><div><h4>${esc(i.p?i.p.n:i.name)}</h4><div class="sub">${i.p?esc(i.p.c)+' · '+fd(i.p.d)+(i.p.m?' · '+esc(i.p.m.slice(0,40)):''):esc(i.addr)}</div>${i.web?webLine(i.web):''}${i.p&&stats.get(i.p.id)?`<div>앱 평점 <span class="st">★ ${stats.get(i.p.id).avg.toFixed(1)}</span> (${stats.get(i.p.id).n})</div>`:''}${i.p?tags(i.p):''}<div class="act">${i.p?`<button data-o="${esc(i.p.id)}">자세히</button><a class="b go" ${navA(i.p,LS.get('nav','kakao'))}>길안내</a>`:`<a class="b" href="https://map.kakao.com/link/search/${encodeURIComponent(i.name+' '+i.addr.split(' ').slice(0,3).join(' '))}" target="_blank" rel="noopener">카카오맵에서 보기</a>`}</div></div></div>`;
@@ -15087,7 +15096,7 @@ function showRec(){cur=null;mode='rec';back='rec';tabs();homeSet=recs.items.map(
  <div>${web?(A.map((i,k)=>item(i,k+1)).join('')||'<p>앱에 있는 후보에서는 확인된 별점이 없습니다.</p>'):recs.items.map((i,k)=>item(i,st==='wait'?0:k+1)).join('')}</div>
  ${recs.extra.length?`<div><h3>앱 목록에 없는 별점 좋은 곳</h3>${recs.extra.map(i=>item(i)).join('')}</div>`:''}${web&&B.length?`<div><h3>별점을 확인하지 못한 곳</h3>${B.map(i=>item(i)).join('')}</div>`:''}`);
  $('detail').scrollTop=0;if(homeSet.length)fit(homeSet);recBtn()}
-$('rec').onclick=()=>{if(recs){back='rec';showRec()}else recommend()};
+$('rec').onclick=()=>{if(FB){rk.sd=$('sido').value||near1(ref.lat,ref.lng).sd;rk.sg=$('sgg').value;rk.c=cat==='전체'?top_:cat;return showRank()}if(recs){back='rec';showRec()}else recommend()};
 
 /* 평점·리뷰 작성 */
 const stars=(k,n,v=0)=>`<div class="stars" role="group" aria-label="${esc(n)} 별점" data-s="${k}" data-v="${v}"><span>${esc(n)}</span><div>${[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" class="${i<=v?'on':''}" aria-label="${i}점" aria-pressed="${i===v}">★</button>`).join('')}</div></div>`;
@@ -15106,7 +15115,7 @@ function write(r){const p=cur=r?byId.get(r.pid)||cur:cur;if(!p)return;editing=r|
   const doc={...o,pid:p.id,pname:p.n,uid:me,ts:r?.ts||Date.now(),near:r?!!r.near:near};
   try{await store.put(p.secret?'secR':'reviews',r?.id||crypto.randomUUID?.()||String(Date.now()),doc);LS.set('draft.'+p.id,null);toast('평점을 저장했습니다');open(p.id)}catch(x){$('rsave').disabled=false;toast(fail(x))}}}
 const draft=()=>{if(!editing&&mode==='write')LS.set('draft.'+cur.id,readForm())};
-const fail=x=>'저장하지 못했습니다. 로그인과 편집 권한, 인터넷 연결을 확인하세요.';
+const fail=x=>x?.message==='login'?'로그인이 필요합니다. 마이 홈에서 로그인해 주세요.':FB&&x?.code==='permission-denied'?'저장이 거절되었습니다. 새로고침한 뒤 다시 시도해 주세요.':'저장하지 못했습니다. 로그인과 편집 권한, 인터넷 연결을 확인하세요.';
 
 /* 식당 등록 */
 function addForm(c,d={}){mode='add';cur=null;panel(`<div class="top"><button data-a="back">취소</button></div><form id="af"><h2 style="margin:0">맛집 추가</h2><label class="chk"><input type="checkbox" id="as" checked><span>나만 아는 맛집으로 저장<br><span class="sub">나에게만 보입니다. 끄면 앱을 함께 쓰는 사람에게도 보입니다.</span></span></label><label>식당 이름<input id="an" required maxlength="60"></label><label>음식 종류<select id="ac">${ALLC.map(x=>`<option${top_==='cafe'&&x==='카페'?' selected':''}>${x}</option>`).join('')}</select></label><label>대표 메뉴 (여러 개는 쉼표로 구분)<input id="am" maxlength="150"></label><label>주소<input id="aa" maxlength="120"></label><label>영업시간<input id="ao" maxlength="80"></label><label>전화<input id="at" maxlength="20" inputmode="tel"></label><button class="pri">등록</button></form>`);
@@ -15121,11 +15130,12 @@ $('detail').onclick=async e=>{const st=e.target.closest('.stars button');if(st){
  const ob=e.target.closest('[data-o]');if(ob)return byId.has(ob.dataset.o)?open(ob.dataset.o):toast('삭제된 식당입니다');
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,r=reviews.find(x=>x.id===b.dataset.r);
  if(a==='recstop')return recAb?.abort();if(a==='recnew')return recommend();
- if(a==='back')return back==='home'?home(true):back==='rec'&&mode!=='rec'?showRec():(close(),run());if(a==='cancel')return open(cur.id);if(a==='addmenu')return $('mrows').insertAdjacentHTML('beforeend',mrow());
+ if(a==='back')return back==='home'?home(true):back==='rank'?showRank():back==='rec'&&mode!=='rec'?showRec():(close(),run());if(a==='cancel')return open(cur.id);if(a==='addmenu')return $('mrows').insertAdjacentHTML('beforeend',mrow());
  if(!store)return toast('저장 공간을 연결하는 중입니다. 잠시 뒤 다시 눌러 주세요.');
  if(a==='report')return reportForm();
  if(a==='movepick')return pick('이전한 새 위치에 파란 표시를 맞추세요.',c=>{moved=c;$('mvmsg').textContent='새 위치를 정했습니다. 예전 위치에서 직선 '+fd(km(cur.lat,cur.lng,c.lat,c.lng))+' 떨어진 곳입니다.'});
- if(a==='write')return write();if(a==='edit')return write(r);
+ if(FB&&fbAct(a,b,r))return;
+ if(a==='write'){if(FB&&!fu)return askLogin('평점을 남기려면 로그인이 필요합니다.');const mine=FB&&reviews.find(x=>x.pid===cur.id&&x.uid===me);return write(mine)}if(a==='edit')return write(r);
  if(a==='visit'&&myR.has(cur.id))return toast('리뷰를 쓴 식당은 가본 곳에 자동으로 들어갑니다');
  try{if(a==='rok'||a==='rno'||a==='rundo'){const id=b.dataset.id;if(a==='rundo'){if(armed!==b){armed=b;b.textContent='한 번 더 누르면 되돌리기';return}await store.del('edits',id);toast('원래 정보로 되돌렸습니다')}else{if(a==='rok')await applyRep(reports.find(x=>x.id===id));await store.del('reports',id);toast(a==='rok'?'반영했습니다':'신고를 지웠습니다')}return}
  if(a==='visit'){const id=cur.id;visits.has(id)?await store.del('visits',id):await store.put('visits',id,{ts:Date.now()});return}if(a==='fav'){const id=cur.id;favs.has(id)?await store.del('favs',id):await store.put('favs',id,{ts:Date.now()});return}
@@ -15143,6 +15153,88 @@ async function remote(){const db=await window.claude?.use?.('db');if(!db)return 
  const st={put:(c,id,d)=>db.doc(path(c)+'/'+id).set(d),del:(c,id)=>db.doc(path(c)+'/'+id).delete()};
  for(const c of COL)db.collection(path(c)).onSnapshot(s=>on(c,s.docs.map(d=>({...d.data(),id:d.id}))),()=>c==='reviews'&&toast('저장된 평점을 불러오지 못했습니다'));store=st;return true}
 
+/* ===== 전국 회원 평점(Firebase) ===== */
+const LV=[[1,'새내기',0,1],[2,'동네 맛객',50,1.5],[3,'미식가',200,2],[4,'맛집 고수',500,2.5],[5,'맛집 명인',1000,3]];
+const pts=u=>u?(u.rc||0)*10+(u.lc||0)*5:0,lvOf=p=>LV.filter(l=>p>=l[2]).pop(),lvTag=n=>{const l=LV[Math.min(5,Math.max(1,+n||1))-1];return `<span class="lv lv${l[0]}">Lv${l[0]} ${l[1]}</span>`};
+let aggs=new Map(),aggReg=new Map(),RV=new Map(),liked=new Map(),fu=null,prof=null,F=null,D=null,unsub=[],rk={sd:'',sg:'',c:'food',rows:null},rankU=null,busy=false;
+const rid=(pid,u=me)=>pid+'__'+u;
+const pushR=()=>on('reviews',[...RV.values()]);
+async function needAgg(list){if(!D)return;const now=Date.now(),need=[...new Set(list.slice(0,400).map(p=>p.sd+' '+p.sg))].filter(k=>now-(aggReg.get(k)||0)>3e5).slice(0,20);if(!need.length)return;need.forEach(k=>aggReg.set(k,now));
+ try{for(let i=0;i<need.length;i+=10){const q=await D.collection('agg').where('sg','in',need.slice(i,i+10)).get();q.forEach(d=>aggs.set(d.id,d.data()))}calc();if(mode==='list')run();else drawMap()}catch(e){need.forEach(k=>aggReg.delete(k))}}
+async function loadPlace(id){if(!D)return;try{const [q,a]=await Promise.all([D.collection('reviews').where('pid','==',id).limit(200).get(),D.collection('agg').doc(id).get()]);
+  for(const [k,r] of RV)if(r.pid===id)RV.delete(k);q.forEach(d=>RV.set(d.id,{...d.data(),id:d.id}));if(a.exists)aggs.set(id,a.data());else aggs.delete(id);
+  if(fu)await Promise.all([...RV.values()].filter(r=>r.pid===id&&r.uid!==me&&!liked.has(r.id+r.ts)).slice(0,50).map(r=>D.doc('reviews/'+r.id+'/likes/'+me+'_'+r.ts).get().then(x=>liked.set(r.id+r.ts,x.exists)).catch(()=>{})));
+  pushR()}catch(e){toast('리뷰를 불러오지 못했습니다. 인터넷 연결을 확인하세요.')}}
+const kOf=p=>{const t=isC(p.c)?'cafe':'food',o=[];for(const a of ['*',p.sd,p.sd+' '+p.sg])for(const c of [t,p.c])o.push(a+'|'+c);return [...new Set(o)].slice(0,6)};
+/* 평점 저장: 리뷰, 가게 합계, 내 점수를 한 번에 바꾼다 */
+async function saveReview(doc){const p=byId.get(doc.pid),r0=D.doc('reviews/'+rid(p.id)),a0=D.doc('agg/'+p.id),u0=D.doc('users/'+me);
+ await D.runTransaction(async t=>{const [R,A,U]=[await t.get(r0),await t.get(a0),await t.get(u0)];if(!U.exists)throw Error('login');const u=U.data(),l=lvOf(pts(u)),o=R.exists?R.data():null,a=A.exists?A.data():{n:0,s:0,wn:0,ws:0,k:kOf(p),sg:p.sd+' '+p.sg};
+  const n={pid:p.id,pname:p.n.slice(0,80),uid:me,name:u.name,overall:+doc.overall,menus:(doc.menus||[]).slice(0,15).map(m=>({name:String(m.name).slice(0,40),price:String(m.price||'').slice(0,8),score:+m.score||0})),text:String(doc.text||'').slice(0,1000),date:doc.date||'',near:!!doc.near,ts:o?o.ts:Date.now(),lk:o?o.lk:0,w:l[3],lv:l[0]};for(const [k] of AX)n[k]=+doc[k]||0;
+  const q=x=>x&&x.text.length>=10?1:0,wn=a.wn+n.w-(o?o.w:0),ws=a.ws+n.w*n.overall-(o?o.w*o.overall:0);
+  t.set(r0,n);t.set(a0,{n:a.n+(o?0:1),s:a.s+n.overall-(o?o.overall:0),wn,ws,score:(ws+19)/(wn+5),k:a.k,sg:a.sg,at:F.firestore.FieldValue.serverTimestamp()});
+  t.update(u0,{rc:u.rc+q(n)-q(o),last:r0.id})});await afterMine(p.id)}
+async function dropReview(id){const o0=RV.get(id),r0=D.doc('reviews/'+id),a0=D.doc('agg/'+o0.pid),u0=D.doc('users/'+o0.uid);
+ await D.runTransaction(async t=>{const [R,A,U]=[await t.get(r0),await t.get(a0),await t.get(u0)];if(!R.exists)return;const o=R.data(),a=A.data(),wn=a.wn-o.w,ws=a.ws-o.w*o.overall;t.delete(r0);
+  t.set(a0,{...a,n:a.n-1,s:a.s-o.overall,wn,ws,score:(ws+19)/(wn+5),at:F.firestore.FieldValue.serverTimestamp()});if(U.exists){const u=U.data();t.update(u0,{rc:u.rc-(o.text.length>=10?1:0),lc:u.lc-o.lk,last:id})}});
+ RV.delete(id);await afterMine(o0.pid)}
+async function afterMine(pid){const a=await D.doc('agg/'+pid).get();a.exists?aggs.set(pid,a.data()):aggs.delete(pid);const r=await D.doc('reviews/'+rid(pid)).get();r.exists?RV.set(r.id,{...r.data(),id:r.id}):RV.delete(rid(pid));rk.rows=null;pushR()}
+async function like(r){const r0=D.doc('reviews/'+r.id),l0=D.doc('reviews/'+r.id+'/likes/'+me+'_'+r.ts),u0=D.doc('users/'+r.uid);let on_;
+ await D.runTransaction(async t=>{const [R,L,U]=[await t.get(r0),await t.get(l0),await t.get(u0)];if(!R.exists||!U.exists)throw Error('gone');const d=L.exists?-1:1;on_=d>0;
+  d>0?t.set(l0,{at:F.firestore.FieldValue.serverTimestamp()}):t.delete(l0);t.update(r0,{lk:R.data().lk+d});t.update(u0,{lc:U.data().lc+d,last:r.id})});
+ liked.set(r.id+r.ts,on_);const x=RV.get(r.id);if(x)RV.set(r.id,{...x,lk:(x.lk||0)+(on_?1:-1)});pushR()}
+/* 단계가 오르면 예전 평점에도 새 가중치를 적용 */
+async function lift(){if(!prof||busy)return;busy=true;try{const w=lvOf(pts(prof))[3];for(const r of [...RV.values()].filter(r=>r.uid===me&&r.w!==w).slice(0,10))await saveReview(r)}catch{}busy=false}
+/* 로그인 */
+function askLogin(m){toast(m);back='home';home()}
+async function login(){try{await F.auth().signInWithPopup(new F.auth.GoogleAuthProvider())}catch(e){const c=e?.code||'';if(c.includes('closed')||c.includes('cancelled'))return;toast(/KAKAOTALK|NAVER|Instagram|FBAN/i.test(navigator.userAgent)||c.includes('disallowed')||c.includes('not-supported')?'이 화면에서는 Google 로그인이 막힙니다. Chrome이나 Safari에서 열어 주세요.':c.includes('blocked')?'로그인 창이 차단되었습니다. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}}
+function account(){if(!fu)return `<div class="nav"><h3>전국 회원과 평점 나누기</h3><p style="margin-bottom:10px">로그인하면 평점이 전국 평균에 반영되고, 휴대폰을 바꿔도 기록이 남습니다.</p><button class="pri" data-a="login" style="width:100%">Google로 로그인</button><button data-a="info" style="width:100%;margin-top:8px">단계와 개인정보 안내</button></div>`;
+ if(!prof)return `<div class="nav"><form id="nf"><h3 style="margin:0">별명을 정해 주세요</h3><p class="sub">리뷰에 별명만 공개되고, 이름과 이메일은 공개되지 않습니다.</p><input id="nick" minlength="2" maxlength="12" required placeholder="2~12자" aria-label="별명"><button class="pri">시작하기</button></form></div>`;
+ const p=pts(prof),l=lvOf(p),n=LV[l[0]],loc=Object.keys(LS.get('reviews',{})).length;
+ return `<div class="nav"><h3>${esc(prof.name)} ${lvTag(l[0])}</h3><p>활동 점수 ${p}점 · 리뷰 ${prof.rc}개 · 받은 공감 ${prof.lc}개</p>${n?`<div class="pg"><i style="width:${Math.min(100,(p-l[2])/(n[2]-l[2])*100)}%"></i></div><p>Lv${n[0]} ${n[1]}까지 ${n[2]-p}점 남았습니다.</p>`:'<p>가장 높은 단계입니다.</p>'}<p class="sub">내 평점은 지금 ${l[3]}배로 반영됩니다.</p>${loc?`<button data-a="moveup" style="width:100%;margin-top:8px">이 기기에만 있던 리뷰 ${loc}개를 공개로 올리기</button>`:''}<div class="act" style="margin-top:10px;flex-wrap:wrap"><button data-a="info">단계 안내</button><button data-a="nick">별명 바꾸기</button><button data-a="logout">로그아웃</button></div></div>`}
+function info(){mode='info';panel(`<div class="top"><button data-a="back">닫기</button></div><div><h2>회원 단계</h2><p style="margin-bottom:12px">10자 넘게 쓴 리뷰 하나에 10점, 받은 공감 하나에 5점입니다. 단계가 높을수록 그 사람의 평점이 순위에 더 크게 반영됩니다.</p><div class="steps">${LV.map(l=>`${lvTag(l[0])}<span>${l[2]}점부터</span><b>평점 ${l[3]}배</b>`).join('')}</div></div>
+ <div><h2>순위 계산</h2><p>회원마다 가게 하나에 평점 하나만 남길 수 있습니다. 단계별 배수를 곱해 평균을 내고, 평점이 적은 가게는 3.8점 쪽으로 맞춥니다. 그래서 한두 명이 5점을 준 가게가 바로 1위가 되지 않습니다.</p></div>
+ <div><h2>개인정보 안내</h2><p>Google 로그인으로 이메일, 이름, 계정 번호를 받아 본인 확인에만 씁니다. 다른 회원에게는 별명, 평점, 리뷰, 방문한 날, 받은 공감 수가 공개됩니다. 찜, 가본 곳, 나만 아는 맛집은 회원끼리 볼 수 없습니다.</p><p style="margin-top:8px">현재 위치는 휴대폰 안에서만 쓰고 서버로 보내지 않습니다. 자료는 Google Firebase 서울 지역에 저장되고, 탈퇴하면 바로 지워집니다. 앱 관리자는 운영을 위해 저장된 자료를 볼 수 있습니다.</p>${fu?'<button data-a="leave" style="margin-top:14px">회원 탈퇴하고 내 자료 모두 지우기</button>':''}</div>`)}
+/* 순위 화면 */
+async function showRank(){back='rank';mode='rank';cur=null;tabs();const all=Object.keys(Object.fromEntries(RG));const opt=(v,t,s)=>`<option value="${esc(v)}"${v===s?' selected':''}>${esc(t)}</option>`,cafe=rk.c==='cafe'||isC(rk.c);
+ const key=(rk.sd?rk.sd+(rk.sg?' '+rk.sg:''):'*')+'|'+rk.c;
+ const L=rk.key===key&&rk.rows?rk.rows.map(x=>({a:x,p:byId.get(x.id)})).filter(x=>x.p&&x.p.st!=='closed'&&x.a.n>0):null;if(L){L.forEach(x=>x.p.d=km(ref.lat,ref.lng,x.p.lat,x.p.lng));homeSet=L.map(x=>x.p)}else homeSet=[];
+ panel(`<div><h2>전국 회원 맛집 순위</h2><p class="sub" style="margin-bottom:10px">회원 평점에 단계별 배수를 곱해 계산한 순서입니다.</p><div class="two"><select id="rks" aria-label="시도">${opt('','전국',rk.sd)}${all.sort((a,b)=>a.localeCompare(b,'ko')).map(x=>opt(x,x,rk.sd)).join('')}</select><select id="rkg" aria-label="시군구" ${rk.sd?'':'disabled'}>${opt('','시·군·구 전체',rk.sg)}${rk.sd?[...RG.get(rk.sd).keys()].sort((a,b)=>a.localeCompare(b,'ko')).map(x=>opt(x,x,rk.sg)).join(''):''}</select></div><select id="rkc" aria-label="음식 종류" style="margin-top:8px">${opt('food','맛집 전체',rk.c)}${CATS.slice(1).map(x=>opt(x,x,rk.c)).join('')}${opt('cafe','카페 전체',rk.c)}${CAFE.slice(1).map(x=>opt(x,x==='카페'?'일반 카페':x,rk.c)).join('')}</select><button data-a="info" style="margin-top:8px">순위 계산과 단계 안내</button></div>
+ <div>${!L?(rk.err?`<p>${esc(rk.err)}</p><button data-a="rkre" style="margin-top:8px">다시 불러오기</button>`:'<p role="status">순위를 불러오는 중입니다</p>'):L.map((x,i)=>`<div class="rk"><div class="no">${i+1}</div><div><h4>${esc(x.p.n)}</h4><div class="sub">${esc(x.p.c)} · ${esc(x.p.sg)} · ${fd(x.p.d)}${x.p.m?' · '+esc(x.p.m.slice(0,40)):''}</div><div><span class="st">★ ${(x.a.ws/x.a.wn).toFixed(1)}</span> 회원 ${x.a.n}명 · 순위 점수 ${x.a.score.toFixed(2)}</div><div class="act"><button data-o="${esc(x.p.id)}">자세히</button><a class="b go" ${navA(x.p,LS.get('nav','kakao'))}>길안내</a></div></div></div>`).join('')||'<p>아직 이 조건에 회원 평점이 없습니다. 다녀온 곳에 첫 평점을 남기면 순위가 시작됩니다.</p>'}</div>
+ <div style="border:0"><h3>리뷰 고수</h3>${rankU?(rankU.map((u,i)=>`<div class="menu"><span><b>${i+1}</b> ${esc(u.name)} ${lvTag(lvOf(pts(u))[0])}</span><span>공감 ${u.lc} · 리뷰 ${u.rc}</span></div>`).join('')||'<p class="sub">아직 공감을 받은 회원이 없습니다.</p>'):'<p class="sub">불러오는 중입니다</p>'}</div>`);
+ $('rks').onchange=e=>{rk.sd=e.target.value;rk.sg='';showRank()};$('rkg').onchange=e=>{rk.sg=e.target.value;showRank()};$('rkc').onchange=e=>{rk.c=e.target.value;showRank()};
+ if(L){if(homeSet.length)fit(homeSet);else drawMap();return}drawMap();if(rk.err&&rk.key===key||!D)return;rk.key=key;rk.err='';
+ try{const q=await D.collection('agg').where('k','array-contains',key).orderBy('score','desc').limit(50).get();if(rk.key!==key)return;rk.rows=q.docs.map(d=>({...d.data(),id:d.id}));rk.rows.forEach(x=>aggs.set(x.id,x));calc();
+  if(!rankU){const u=await D.collection('users').orderBy('lc','desc').limit(20).get();rankU=u.docs.map(d=>d.data()).filter(u=>u.lc>0)}}catch(e){console.error(e);rk.err='순위를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.'}
+ if(mode==='rank')showRank()}
+$('trank').onclick=()=>{rk.rows=null;rk.err='';rankU=null;showRank()};
+function fbAct(a,b,r){const go=f=>{b.disabled=true;f().catch(x=>{console.error(x);toast(fail(x))}).finally(()=>b.disabled=false);return true};
+ if(a==='login')return login(),true;if(a==='info')return info(),true;if(a==='rkre'){rk.err='';rk.key='';return showRank(),true}
+ if(a==='logout')return go(()=>F.auth().signOut());
+ if(a==='like'){if(!prof)return askLogin('공감하려면 로그인이 필요합니다.'),true;return go(()=>like(r))}
+ if(a==='flag'){if(!prof)return askLogin('신고하려면 로그인이 필요합니다.'),true;return go(async()=>{await D.doc('flags/'+r.id+'~'+me).set({rid:r.id,pid:r.pid,uid:me,at:Date.now()}).catch(()=>{});toast('신고했습니다. 관리자가 확인합니다.')})}
+ if(a==='admdel'){if(armed!==b){armed=b;b.textContent='한 번 더 누르면 삭제';return true}return go(async()=>{await dropReview(r.id);toast('리뷰를 삭제했습니다')})}
+ if(a==='nick'){const n=prof;prof=null;home();prof=n;$('nick').value=n.name;return true}
+ if(a==='moveup')return go(async()=>{const S=LS.get('reviews',{});let k=0;for(const [id,d] of Object.entries(S)){if(!byId.has(d.pid)||RV.has(rid(d.pid))){delete S[id];continue}await saveReview({...d,date:d.date||today()});delete S[id];LS.set('reviews',S);k++}LS.set('reviews',S);toast('리뷰 '+k+'개를 올렸습니다');home()});
+ if(a==='leave'){if(armed!==b){armed=b;b.textContent='정말 탈퇴하려면 한 번 더 누르세요. 되돌릴 수 없습니다';return true}return go(async()=>{const u=fu;for(const r of [...RV.values()].filter(r=>r.uid===me))await dropReview(r.id);for(const c of ['favs','visits','secP','secR']){const q=await D.collection('users/'+me+'/'+c).get();for(const d of q.docs)await d.ref.delete()}for(const x of pubP.filter(x=>x.uid===me))await D.doc('places/'+x.id).delete();for(const x of reports.filter(x=>x.uid===me))await D.doc('reports/'+x.id).delete().catch(()=>{});await D.doc('users/'+me).delete();try{await u.delete()}catch{await F.auth().signOut()}toast('탈퇴했고 자료를 모두 지웠습니다')})}
+ return false}
+document.addEventListener('submit',async e=>{if(e.target.id!=='nf')return;e.preventDefault();const v=$('nick').value.trim();if(v.length<2)return toast('별명은 두 글자 이상이어야 합니다');try{const u=D.doc('users/'+me),x=await u.get();x.exists?await u.update({name:v}):await u.set({name:v,rc:0,lc:0,last:'',at:Date.now()});if(!x.exists)await carry();toast(v+'님, 반갑습니다')}catch(x){toast(fail(x))}});
+/* 처음 가입할 때 이 기기의 비공개 기록을 계정으로 옮긴다 */
+async function carry(){for(const c of ['favs','visits','secP','secR']){const S=LS.get(c,{});for(const [id,d] of Object.entries(S))await D.doc('users/'+me+'/'+c+'/'+id).set({...d,uid:me});if(Object.keys(S).length)LS.set(c,{})}}
+async function fire(){if(!window.firebase)throw Error('sdk');F=window.firebase;F.initializeApp(FIRE_CFG);D=F.firestore();
+ const PRIV=['favs','visits','secP','secR'];
+ store={async put(c,id,d){if(!prof)throw Error('login');if(c==='reviews')return saveReview(d);const x=PRIV.includes(c)?'users/'+me+'/'+c:c;await D.doc(x+'/'+id).set(JSON.parse(JSON.stringify(d)))},
+  async del(c,id){if(!prof)throw Error('login');if(c==='reviews')return dropReview(id);await D.doc((PRIV.includes(c)?'users/'+me+'/'+c:c)+'/'+id).delete()}};
+ for(const c of ['places','edits'])D.collection(c).limit(3000).onSnapshot(s=>on(c,s.docs.map(d=>({...d.data(),id:d.id}))),()=>{});
+ needAgg(result);
+ F.auth().onAuthStateChanged(async u=>{unsub.forEach(f=>f());unsub=[];fu=u;me=u?u.uid:'local';prof=null;admin=false;liked.clear();RV.clear();for(const c of [...PRIV,'reports'])on(c,[]);pushR();
+  if(!u){if(mode==='home')home();return}
+  admin=await D.doc('meta/admin').get().then(()=>true).catch(()=>false);if(fu!==u)return;
+  const sn=(q,f)=>unsub.push(q.onSnapshot(f,e=>console.warn(e.code)));
+  sn(D.doc('users/'+me),s=>{const o=prof;prof=s.exists?s.data():null;if(o&&prof&&lvOf(pts(prof))[0]>lvOf(pts(o))[0])toast('축하합니다! '+lvOf(pts(prof))[1]+' 단계가 되었습니다');if(mode==='home')home();if(prof&&(!o||pts(o)!==pts(prof)))setTimeout(lift,3000);if(!s.exists&&mode!=='home')askLogin('별명을 정하면 가입이 끝납니다.')});
+  for(const c of PRIV)sn(D.collection('users/'+me+'/'+c),s=>on(c,s.docs.map(d=>({...d.data(),id:d.id}))));
+  sn(admin?D.collection('reports'):D.collection('reports').where('uid','==',me),s=>on('reports',s.docs.map(d=>({...d.data(),id:d.id}))));
+  D.collection('reviews').where('uid','==',me).limit(500).get().then(q=>{q.forEach(d=>RV.set(d.id,{...d.data(),id:d.id}));pushR();if(mode==='home')home()}).catch(()=>{})})}
+
 /* 시작 */
 const get=async(id,f)=>{const e=$(id);if(e)return JSON.parse(e.textContent);const r=await fetch(f);if(!r.ok)throw 0;return r.json()};
 chips();
@@ -15153,7 +15245,7 @@ chips();
  for(const [k,m] of [...RG].sort((a,b)=>a[0].localeCompare(b[0],'ko')))$('sido').append(new Option(k+' ('+[...m.values()].reduce((a,b)=>a+b).toLocaleString()+')',k));
  merge();
  run()}catch(e){$('count').textContent='식당 자료를 불러오지 못했습니다. 새로고침해 주세요.'}
- if(ALONE){local();if(LS.get('gps')&&navigator.geolocation)startGps(true)}else if(!await remote().catch(()=>false)){local();toast('공유 저장을 쓸 수 없어 이 기기에만 저장합니다')}
+ if(FB){await fire().catch(e=>{console.error(e);local();toast('서버에 연결하지 못해 이 기기에만 저장합니다')});if(LS.get('gps')&&navigator.geolocation)startGps(true)}else if(ALONE){local();if(LS.get('gps')&&navigator.geolocation)startGps(true)}else if(!await remote().catch(()=>false)){local();toast('공유 저장을 쓸 수 없어 이 기기에만 저장합니다')}
 })();
 }
 </script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body></html>
