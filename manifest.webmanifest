@@ -1,13 +1,13 @@
 {
- "name": "맛집 나침반",
- "short_name": "맛집 나침반",
+ "name": "맛있다!",
+ "short_name": "맛있다!",
  "lang": "ko",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#c4261d",
- "theme_color": "#c4261d",
+ "background_color": "#5a3520",
+ "theme_color": "#5a3520",
  "icons": [
   {
    "src": "icon-192.png",
