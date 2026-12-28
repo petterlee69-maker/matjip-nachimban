@@ -1,4 +1,4 @@
-const C='matjip-v12',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','firebase-app.js','firebase-auth.js','firebase-firestore.js'];
+const C='matjip-v13',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','firebase-app.js','firebase-auth.js','firebase-firestore.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('matjip-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
