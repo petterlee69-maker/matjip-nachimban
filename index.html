@@ -14619,7 +14619,7 @@ form{display:grid;gap:12px}form label{display:grid;gap:4px;font-weight:500}
 ["아직 가본 맛집이 없습니다. 식당을 눌러 가봤어요를 누르거나 평점을 남기면 여기에 모입니다.", "No visits yet. Tap a place and mark it visited or rate it.", "まだありません。店を開いて「行った」を押すか評価すると、ここに集まります。", "还没有记录。打开店铺，点\"去过\"或评分后会显示在这里。"],
 ["아직 쓴 리뷰가 없습니다. 식당을 눌러 방문 평점을 남겨 보세요.", "No reviews yet. Tap a place to rate it.", "まだレビューがありません。店を開いて評価してみてください。", "还没有评价。打开店铺写下评分吧。"],
 ["가고 싶은 식당에서 찜하기를 누르면 여기에 모입니다.", "Places you save appear here.", "保存した店がここに集まります。", "收藏的店会显示在这里。"],
-["맛집 추가에서 나만 보기를 켜고 등록하면 여기에만 나옵니다.", "Places you add privately appear only here.", "非公開で追加した店はここだけに表示されます。", "私密添加的店只显示在这里。"],
+["맛집을 직접 등록할 때 나만 아는 맛집을 고르면 여기에만 나옵니다.", "Places you add privately appear only here.", "非公開で追加した店はここだけに表示されます。", "私密添加的店只显示在这里。"],
 ["마이 홈", "My page", "マイページ", "我的主页"],
 ["다녀온 맛집과 내 리뷰를 한곳에 모아 둡니다.", "Your visits and reviews in one place.", "行った店とレビューをまとめて見られます。", "集中查看去过的店和我的评价。"],
 ["전국 {}개 시도에서 맛집 {}곳을 다녀왔습니다.", "You visited {} province(s) and {} place(s).", "{}の道・市で{}件のお店に行きました。", "您在{}个省市去过{}家店。"],
@@ -15006,7 +15006,7 @@ form{display:grid;gap:12px}form label{display:grid;gap:4px;font-weight:500}
 ["내 가게 찾아 신청하기", "Find my shop and apply", "自分の店を探して申請", "查找我的店并申请"],
 ["어디로 배달 받으시나요?", "Where should it be delivered?", "どこに配達しますか?", "送到哪里?"],
 ["배달 가게로 신청하려면 로그인이 필요합니다.", "Please sign in to apply.", "申請にはログインが必要です。", "申请需要登录。"],
-["가게 이름을 검색해 누른 뒤, 배달 칸에서 신청해 주세요. 없으면 맛집 추가로 먼저 등록하세요.", "Search your shop, open it and apply under Delivery. If missing, add it first.", "店名を検索して開き、デリバリー欄で申請してください。ない場合は先に追加してください。", "搜索并打开您的店，在外送栏申请。没有则先添加。"],
+["가게 이름을 검색해 누른 뒤, 배달 칸에서 신청해 주세요. 없으면 가게에서 맛집 추가로 먼저 등록하세요.", "Search your shop, open it and apply under Delivery. If missing, add it first.", "店名を検索して開き、デリバリー欄で申請してください。ない場合は先に追加してください。", "搜索并打开您的店，在外送栏申请。没有则先添加。"],
 ["배달 등록", "Delivery listing", "配達登録", "外送登记"],
 ["배달은 가게가 직접 하고, 주문은 전화로 받습니다. 앱은 결제나 배달기사 연결을 하지 않습니다.", "The shop delivers and takes orders by phone. The app does not handle payment or riders.", "配達は店が行い、注文は電話で受けます。アプリは決済や配達員の手配をしません。", "由店铺自行外送并电话接单。应用不处理付款或骑手。"],
 ["배달하는 거리 (km)", "Delivery distance (km)", "配達距離 (km)", "外送距离 (km)"],
@@ -15038,7 +15038,36 @@ form{display:grid;gap:12px}form label{display:grid;gap:4px;font-weight:500}
 ["점수 계산 방법", "How scores work", "点数の計算方法", "评分方式"],
 ["{}곳 더 보기", "Show {} more", "あと{}軒を見る", "再看 {} 家"],
 ["위치 25, 음식 25, 평점 20, 상황 20, 가격 10의 비중으로 계산합니다.", "Weights: distance 25, cuisine 25, ratings 20, occasion 20, price 10.", "配点: 距離25、料理25、評価20、目的20、価格10。", "权重：距离25、菜系25、评分20、场合20、价格10。"],
-["메뉴 45, 평점 20, 위치 15, 상황 10, 가격 10의 비중으로 계산합니다.", "Weights: dish 45, ratings 20, distance 15, occasion 10, price 10.", "配点: メニュー45、評価20、距離15、目的10、価格10。", "权重：菜品45、评分20、距离15、场合10、价格10。"]
+["메뉴 45, 평점 20, 위치 15, 상황 10, 가격 10의 비중으로 계산합니다.", "Weights: dish 45, ratings 20, distance 15, occasion 10, price 10.", "配点: メニュー45、評価20、距離15、目的10、価格10。", "权重：菜品45、评分20、距离15、场合10、价格10。"],
+["방문한 맛집 직접 등록", "Add a place you are at", "訪れた店を登録", "登记到访的店"],
+["맛집 직접 등록", "Add this place", "お店を登録", "登记店铺"],
+["가게에 직접 가신 분만 등록할 수 있습니다. 지금 계신 곳이 가게 위치로 저장됩니다.", "You can only add a place while you are there. Your current spot is saved as its location.", "実際に店にいる人だけが登録できます。現在地が店の位置になります。", "只有身在店铺的人可以登记。当前位置将保存为店铺位置。"],
+["GPS를 맞추는 중입니다. 오차 약 {}", "Getting GPS, accurate to about {}", "GPSを調整中です。誤差約{}", "正在校准GPS，误差约{}"],
+["위치 다시 확인", "Check again", "位置を再確認", "重新确认位置"],
+["이 화면에서는 GPS를 쓸 수 없습니다. 휴대폰에서 앱 주소로 열어 등록해 주세요.", "GPS is not available here. Open the app on your phone.", "この画面ではGPSを使えません。スマホでアプリを開いて登録してください。", "此页面无法使用GPS，请用手机打开应用登记。"],
+["위치 권한이 꺼져 있습니다. 휴대폰 설정에서 이 앱의 위치를 허용한 뒤 다시 눌러 주세요.", "Location is off. Allow it in your phone settings and try again.", "位置情報がオフです。設定で許可してからもう一度押してください。", "定位权限已关闭，请在手机设置中允许后重试。"],
+["위치 오차가 약 {}입니다. {}m 안으로 잡혀야 등록할 수 있습니다. 창가나 가게 앞에서 다시 눌러 주세요.", "Accuracy is about {}. It must be within {} m. Try by a window or outside.", "誤差が約{}です。{}m以内で登録できます。窓際か店の前でお試しください。", "误差约{}，需在{}米以内。请在窗边或店门口重试。"],
+["GPS 신호를 찾지 못했습니다. 창가나 가게 앞에서 다시 눌러 주세요.", "No GPS signal. Try by a window or outside.", "GPS信号が見つかりません。窓際か店の前でお試しください。", "未找到GPS信号，请在窗边或店门口重试。"],
+["방문을 확인했습니다.", "Visit confirmed.", "訪問を確認しました。", "已确认到访。"],
+["{} 근처", "Near {}", "{}付近", "{}附近"],
+["{} · 오차 약 {}m", "{} · accurate to about {} m", "{} · 誤差約{}m", "{} · 误差约{}米"],
+["가게 자리 조금 맞추기", "Fine-tune the spot", "店の位置を微調整", "微调店铺位置"],
+["이미 등록된 가게인지 확인해 주세요", "Is it already listed?", "登録済みの店か確認してください", "请确认是否已登记"],
+["주소 (선택)", "Address (optional)", "住所(任意)", "地址(可选)"],
+["영업시간 (선택)", "Hours (optional)", "営業時間(任意)", "营业时间(可选)"],
+["전화 (선택)", "Phone (optional)", "電話(任意)", "电话(可选)"],
+["누구에게 보일까요?", "Who can see it?", "誰に見せますか?", "谁可以看到?"],
+["모두에게 공개", "Everyone", "全員に公開", "对所有人公开"],
+["앱을 쓰는 모든 회원에게 보입니다.", "All members can see it.", "すべての会員に表示されます。", "所有会员可见。"],
+["나에게만 보입니다.", "Only you can see it.", "自分だけに表示されます。", "仅自己可见。"],
+["지도를 움직여 가게 자리에 파란 표시를 맞추세요. 지금 계신 곳에서 {}m 안만 됩니다.", "Move the map so the blue marker is on the place, within {} m of you.", "地図を動かして店に青い印を合わせてください。現在地から{}m以内です。", "移动地图将蓝色标记对准店铺，限当前位置{}米内。"],
+["지금 계신 곳에서 {}m 떨어져 있습니다. {}m 안에서 골라 주세요", "That is {} m from you. Choose within {} m", "現在地から{}m離れています。{}m以内で選んでください", "距您{}米，请在{}米内选择"],
+["가게 자리를 맞췄습니다", "Spot set", "位置を合わせました", "位置已调整"],
+["확인한 지 30분이 지났습니다. 위치를 다시 확인합니다", "It has been 30 minutes. Checking your location again", "30分経過しました。位置を再確認します", "已过30分钟，重新确认位置"],
+["맛집을 등록했습니다", "Place added", "登録しました", "登记成功"],
+["맛집을 등록하려면 로그인이 필요합니다.", "Please sign in to add a place.", "登録にはログインが必要です。", "登记需要登录。"],
+["현장에서 등록", "Added on site", "現地で登録", "现场登记"],
+["새 위치를 정했습니다. 오차 약 {}m", "New spot set, accurate to about {} m", "新しい位置を決めました。誤差約{}m", "新位置已确定，误差约{}米"]
 ]</script>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -15484,7 +15513,7 @@ const rd=p=>p.d*1.3,fresh=()=>gps&&watch!=null&&Date.now()-gps.at<120000;
 function locate(force){return new Promise(ok=>{if(!ALONE||!navigator.geolocation||ref.area||fresh()&&ref.label==='현재 위치')return ok();if(!force&&ref.label==='지정한 위치'&&Date.now()-(ref.at||0)<108e5)return ok();
  let n=0;const done=()=>{if(n++)return;clearInterval(t);if(!fresh()&&ref.label==='현재 위치')ref={...ref,label:'마지막 위치'};ok()};gps=null;t0=0;startGps(true);const b=Date.now(),t=setInterval(()=>{const w=Date.now()-b;if(gps&&(gps.acc<=100||w>5000)||watch==null||w>15000)done()},200)})}
 function pick(msg,cb){wide(false);pickCb=cb;$('pickmsg').textContent=msg;$('pick').hidden=$('cross').hidden=false;$('here').hidden=true;document.querySelector('main').classList.add('picking')}
-function endPick(){if(['start','ai','air','info','find','crs','dlv'].includes(mode))wide(true);pickCb=null;$('pick').hidden=$('cross').hidden=true;$('here').hidden=false;document.querySelector('main').classList.remove('picking')}
+function endPick(){if(['start','ai','air','info','find','crs','dlv','reg'].includes(mode))wide(true);pickCb=null;$('pick').hidden=$('cross').hidden=true;$('here').hidden=false;document.querySelector('main').classList.remove('picking')}
 $('pickno').onclick=endPick;$('pickok').onclick=()=>{const c=map.getCenter(),f=pickCb;endPick();f?.(c)};
 const manual=why=>pick(why+' 지도를 움직여 파란 표시를 지금 있는 곳에 맞추세요.',c=>setRef(c.lat,c.lng,'지정한 위치'));
 /* 정밀 GPS: 위성·통신·와이파이 신호를 함께 쓰고, 오차 크기로 가중해 튀는 값을 줄인다 */
@@ -15532,7 +15561,7 @@ function run(){
  $('more').hidden=near.length<=shown;drawMap()}
 const row=p=>{const s=stats.get(p.id);return `<div class="row${pic(p)?' has':''}">${img(p,'th')}<button data-o="${esc(p.id)}"><b>${esc(p.n)}</b><span class="dist">${fd(p.d)}</span><div class="sub">${s?`<span class="st">★ ${s.avg.toFixed(1)}</span> (${s.n}) · `:''}${esc(p.c)}${p.m?' · '+esc(p.m.slice(0,46)):''}</div>${tags(p)}</button><a class="b go" style="padding:0 12px" ${navA(p,LS.get('nav','kakao'))}>길안내</a></div>`};
 const isV=id=>visits.has(id)||myR.has(id);let myR=new Set();
-const tags=p=>(p.st==='closed'?'<span class="tag" style="background:var(--ink);color:var(--bg)">폐업</span>':'')+(p.olda?'<span class="tag">이전함</span>':'')+(p.model?'<span class="tag">모범음식점</span>':'')+(p.good?'<span class="tag">착한가격</span>':'')+(p.bar?'<span class="tag">밤늦게까지·안주</span>':'')+(dOn(p)?`<span class="tag">${p.dv==='free'?'무료 배달':'배달'}</span>`:'')+(p.secret?'<span class="tag">나만 아는 맛집</span>':p.user?'<span class="tag">직접 등록</span>':'')+(isV(p.id)?'<span class="tag">가본 곳</span>':'')+(favs.has(p.id)?'<span class="tag">찜</span>':'');
+const tags=p=>(p.st==='closed'?'<span class="tag" style="background:var(--ink);color:var(--bg)">폐업</span>':'')+(p.olda?'<span class="tag">이전함</span>':'')+(p.model?'<span class="tag">모범음식점</span>':'')+(p.good?'<span class="tag">착한가격</span>':'')+(p.user&&p.acc?'<span class="tag">현장에서 등록</span>':'')+(p.bar?'<span class="tag">밤늦게까지·안주</span>':'')+(dOn(p)?`<span class="tag">${p.dv==='free'?'무료 배달':'배달'}</span>`:'')+(p.secret?'<span class="tag">나만 아는 맛집</span>':p.user?'<span class="tag">직접 등록</span>':'')+(isV(p.id)?'<span class="tag">가본 곳</span>':'')+(favs.has(p.id)?'<span class="tag">찜</span>':'');
 /* 길안내 */
 const NAV={kakao:'카카오맵',tmap:'T맵',naver:'네이버지도'};
 function navUrl(p,k){const n=encodeURIComponent(p.n.replace(/[,\/]/g,' '));
@@ -15567,8 +15596,8 @@ const setFull=v=>{fullOn=v;LS.set('full',v);applyFull()};
 const trap=()=>{if(ALONE&&!bk&&mode!=='start'&&!history.state?.m)try{history.pushState({m:1},'')}catch{}};
 let bk=false;if(history.state?.m)try{history.replaceState(null,'')}catch{}
 addEventListener('popstate',()=>{if(bk){bk=false;setTimeout(trap,0);return}if(!P.length||mode==='start'&&!pickCb)return;if(pickCb)$('pickno').click();else goBack();setTimeout(trap,0)});
-function goBack(){if(mode==='air'||mode==='list'||mode==='home'||mode==='rank'||mode==='ai'||mode==='crs'||mode==='dlv')return start();const b=document.querySelector('#detail [data-a=back],#detail [data-x=fback],#detail [data-a=cancel],#detail [data-x=chome]');b?b.click():start()}
-function panel(h){wide(['start','ai','air','info','find','crs','dlv'].includes(mode));$('list').style.display='none';$('detail').hidden=false;$('detail').innerHTML=h;document.querySelector('main').classList.add('det');applyFull();trap()}
+function goBack(){if(mode==='air'||mode==='list'||mode==='home'||mode==='rank'||mode==='ai'||mode==='crs'||mode==='dlv')return start();const b=document.querySelector('#detail [data-a=back],#detail [data-x=fback],#detail [data-a=cancel],#detail [data-x=chome],#detail [data-x=regno]');b?b.click():start()}
+function panel(h){wide(['start','ai','air','info','find','crs','dlv','reg'].includes(mode));$('list').style.display='none';$('detail').hidden=false;$('detail').innerHTML=h;document.querySelector('main').classList.add('det');applyFull();trap()}
 function home(zoom){
  if(!P.length)return;if(pickCb)endPick();cur=null;mode='home';back='home';tabs();
  const mr=reviews.filter(r=>r.uid===me).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.ts-a.ts),all=[...byId.values()];
@@ -15576,7 +15605,7 @@ function home(zoom){
  const N={visit:S.visit.length,rev:mr.length,fav:S.fav.length,sec:S.sec.length},T={visit:'가본 맛집',rev:'내 리뷰',fav:'찜',sec:'나만 아는'};
  const RN=reports.filter(r=>admin||r.uid===me).length+flags.length,set=homeSet=S[hTab]||(hTab==='rsv'?rsvs.map(r=>byId.get(r.pid)):edits.map(e=>byId.get(e.id))).filter(Boolean);set.forEach(p=>p.d=km(ref.lat,ref.lng,p.lat,p.lng));
  const avg=mr.length?mr.reduce((s,r)=>s+(+r.overall||0),0)/mr.length:0,sd=new Set(S.visit.map(p=>p.sd)).size;
- const E={visit:'아직 가본 맛집이 없습니다. 식당을 눌러 가봤어요를 누르거나 평점을 남기면 여기에 모입니다.',rev:'아직 쓴 리뷰가 없습니다. 식당을 눌러 방문 평점을 남겨 보세요.',fav:'가고 싶은 식당에서 찜하기를 누르면 여기에 모입니다.',sec:'맛집 추가에서 나만 보기를 켜고 등록하면 여기에만 나옵니다.'};
+ const E={visit:'아직 가본 맛집이 없습니다. 식당을 눌러 가봤어요를 누르거나 평점을 남기면 여기에 모입니다.',rev:'아직 쓴 리뷰가 없습니다. 식당을 눌러 방문 평점을 남겨 보세요.',fav:'가고 싶은 식당에서 찜하기를 누르면 여기에 모입니다.',sec:'맛집을 직접 등록할 때 나만 아는 맛집을 고르면 여기에만 나옵니다.'};
  let body;if(hTab==='rep')body=repList();else if(hTab==='rsv')body=rsvList();else if(hTab==='rev')body=`<div style="border:0;padding-top:2px">${mr.map(r=>rev(r,true)).join('')}</div>`;
  else{const G=hBy==='r'?p=>p.sd+(p.sg!==p.sd?' '+p.sg:''):p=>p.c,m=new Map();set.sort((a,b)=>a.d-b.d).forEach(p=>(m.get(G(p))||m.set(G(p),[]).get(G(p))).push(p));
   body='<div class="flat">'+[...m].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')).map(([g,a])=>`<div class="gh"><span>${esc(g)}</span><span>${a.length}곳</span></div>`+a.map(row).join('')).join('')+'</div>'}
@@ -15630,7 +15659,7 @@ function reportForm(type){const p=cur;mode='report';moved=null;if(!type)type=p.s
   const rep={pid:p.id,pname:p.n,type,ch,note:v('note'),uid:me,ts:Date.now()};$('psend').disabled=true;
   try{if(admin||p.uid===me){await applyRep(rep);toast(type==='closed'?'폐업으로 처리해 목록에서 뺐습니다':'가게 정보를 수정했습니다')}else{await store.put('reports',p.id+'_'+Date.now(),rep);toast('신고를 보냈습니다. 확인 후 반영됩니다')}open(p.id)}catch(x){$('psend').disabled=false;toast(fail(x))}}}
 async function applyRep(r){const p=byId.get(r.pid);if(!p)throw 0;const ch=clean(r.ch);
- if(p.user&&p.uid===me){const {id,secret,user:_,d,sd,sg,ed,...doc}=(p.secret?secP:pubP).find(x=>x.id===p.id);return store.put(p.secret?'secP':'places',p.id,{...doc,...ch})}
+ if(p.user&&p.uid===me){const {id,secret,user:_,d,sd,sg,ed,...doc}=(p.secret?secP:pubP).find(x=>x.id===p.id);return store.put(p.secret?'secP':'places',p.id,((o)=>{if(Object.keys(o).length>16)delete o.acc;return o})({...doc,...ch}))}
  const {id,...old}=edits.find(e=>e.id===r.pid)||{},log=[...(Array.isArray(old.log)?old.log:[]),{type:r.type,note:String(r.note||'').slice(0,300),uid:r.uid,ts:r.ts}].slice(-10);
  if(old.olda&&ch.olda)ch.olda=p.a||old.olda;await store.put('edits',r.pid,{...old,...ch,pname:p.n,log,ts:Date.now()})}
 const chLine=c=>{c={...c,rv:RSV[c?.rv]&&c.rv?RSV[c.rv]:'',df:[c?.dv&&DV[c.dv],c?.dr&&c.dr+'km 안',c?.df].filter(Boolean).join(' · ')};const L={df:'배달',rl:'예약 페이지',n:'상호',c:'종류',a:'주소',t:'전화',o:'영업시간',r:'쉬는 날',m:'메뉴',when:'날짜'};const rvt=c.rv;c=clean(c);if(rvt)c.when=[c.when,rvt].filter(Boolean).join(' · ');return Object.keys(L).filter(k=>c[k]).map(k=>L[k]+': '+c[k]).join(' / ')};
@@ -15729,10 +15758,26 @@ const draft=()=>{if(!editing&&mode==='write')LS.set('draft.'+cur.id,readForm())}
 const fail=x=>x?.message==='login'?'로그인이 필요합니다. 마이 홈에서 로그인해 주세요.':FB&&x?.code==='permission-denied'?'저장이 거절되었습니다. 새로고침한 뒤 다시 시도해 주세요.':'저장하지 못했습니다. 로그인과 편집 권한, 인터넷 연결을 확인하세요.';
 
 /* 식당 등록 */
-function addForm(c,d={}){mode='add';cur=null;panel(`<div class="top"><button data-a="back">취소</button></div><form id="af"><h2 style="margin:0">맛집 추가</h2><label class="chk"><input type="checkbox" id="as" checked><span>나만 아는 맛집으로 저장<br><span class="sub">나에게만 보입니다. 끄면 앱을 함께 쓰는 사람에게도 보입니다.</span></span></label><label>식당 이름<input id="an" required maxlength="60"></label><label>음식 종류<select id="ac">${ALLC.map(x=>`<option${top_==='cafe'&&x==='카페'?' selected':''}>${x}</option>`).join('')}</select></label><label>대표 메뉴 (여러 개는 쉼표로 구분)<input id="am" maxlength="150"></label><label>주소<input id="aa" maxlength="120"></label><label>영업시간<input id="ao" maxlength="80"></label><label>전화<input id="at" maxlength="20" inputmode="tel"></label><button class="pri">등록</button></form>`);
- $('af').onsubmit=async e=>{e.preventDefault();const id='u'+(crypto.randomUUID?.()||Date.now());const o={n:$('an').value.trim(),c:$('ac').value,m:$('am').value.trim(),a:$('aa').value.trim(),o:$('ao').value.trim(),t:$('at').value.trim(),lat:c.lat,lng:c.lng,uid:me,ts:Date.now()};if(!o.n)return;
-  try{await store.put($('as').checked?'secP':'places',id,o);merge();run();open(id);toast('맛집을 추가했습니다')}catch(x){toast(fail(x))}}}
-$('add').onclick=()=>store?pick('추가할 맛집 위치에 파란 표시를 맞추세요.',c=>addForm(c)):toast('저장 공간을 연결하는 중입니다. 잠시 뒤 다시 눌러 주세요.');
+/* 현장 확인: 지금 서 있는 곳의 GPS만 받는다. 오차 100m가 넘으면 등록할 수 없다 */
+const HERE=100;let hereStop=null;
+function hereFix(show){hereStop?.();return new Promise((ok,no)=>{if(!ALONE||!navigator.geolocation)return no('none');let best=null,end=0,asked=0,w,t;const G=navigator.geolocation,b=Date.now(),was=watch!=null;if(was){G.clearWatch(watch);watch=null}
+ const fin=(f,v)=>{if(end)return;end=1;clearInterval(t);G.clearWatch(w);hereStop=null;if(was)setTimeout(()=>{if(watch==null){const l=locked;startGps(true);locked=l&&!!gps}},0);f(v)},O={enableHighAccuracy:true,timeout:20000,maximumAge:0},got=p=>{if(end)return;const c=p.coords,x={lat:c.latitude,lng:c.longitude,acc:Math.max(1,Math.round(c.accuracy??9999)),at:Date.now()};if(Date.now()-(p.timestamp||Date.now())>60000)return;if(!best||x.acc<best.acc)best=x;show?.(best.acc);if(best.acc<=20)fin(ok,best)},bad=x=>{if(x.code===1)fin(no,'deny')};
+ w=G.watchPosition(got,bad,O);G.getCurrentPosition(got,bad,O);
+ t=setInterval(()=>{const d=Date.now()-b;if(d>(asked+1)*4000){asked++;G.getCurrentPosition(got,bad,O)}if(best&&best.acc<=HERE&&d>6000)fin(ok,best);else if(d>25000)fin(no,best?'weak:'+best.acc:'weak')},300);hereStop=()=>fin(no,'stop')})}
+const hereWhy=x=>x==='none'?'이 화면에서는 GPS를 쓸 수 없습니다. 휴대폰에서 앱 주소로 열어 등록해 주세요.':x==='deny'?'위치 권한이 꺼져 있습니다. 휴대폰 설정에서 이 앱의 위치를 허용한 뒤 다시 눌러 주세요.':/^weak:/.test(x)?`위치 오차가 약 ${+x.slice(5)>=1000?(x.slice(5)/1000).toFixed(1)+'km':x.slice(5)+'m'}입니다. ${HERE}m 안으로 잡혀야 등록할 수 있습니다. 창가나 가게 앞에서 다시 눌러 주세요.`:'GPS 신호를 찾지 못했습니다. 창가나 가게 앞에서 다시 눌러 주세요.';
+async function register(){if(!store)return toast('저장 공간을 연결하는 중입니다. 잠시 뒤 다시 눌러 주세요.');if(FB&&!fu)return askLogin('맛집을 등록하려면 로그인이 필요합니다.');if(pickCb)endPick();const from=mode==='reg'?regBack:mode==='start'?()=>start():mode==='home'?()=>home(true):()=>{close();run()};if(mode!=='reg')regMode=mode==='detail'?'list':mode;mode='reg';cur=null;regBack=from;
+ panel(`<div class="top"><button data-x="regno">취소</button></div><div style="border:0"><h2>맛집 직접 등록</h2><p>가게에 직접 가신 분만 등록할 수 있습니다. 지금 계신 곳이 가게 위치로 저장됩니다.</p><p id="hmsg" role="status" style="margin:14px 0"><b>지금 위치를 확인하는 중입니다</b></p><button class="pri" id="hre" data-x="regre" hidden style="width:100%">위치 다시 확인</button></div>`);$('detail').scrollTop=0;
+ try{const c=await hereFix(a=>{if($('hmsg'))$('hmsg').textContent=`GPS를 맞추는 중입니다. 오차 약 ${a>=1000?(a/1000).toFixed(1)+'km':a+'m'}`});if(mode==='reg')addForm(c)}catch(x){if(x==='stop'||mode!=='reg')return;if($('hmsg')){$('hmsg').textContent=hereWhy(x);$('hre').hidden=x==='none'}}}
+let regBack=()=>start(),regMode='start';
+function addForm(c){mode='reg';let at={lat:c.lat,lng:c.lng};setMy(c.lat,c.lng,c.acc);const nb=[...byId.values()].filter(p=>p.st!=='closed').map(p=>[km(c.lat,c.lng,p.lat,p.lng),p]).filter(x=>x[0]<.15).sort((x,y)=>x[0]-y[0]).slice(0,5);
+ panel(`<div class="top"><button data-x="regno">취소</button></div><form id="af"><h2 style="margin:0">맛집 직접 등록</h2><p id="apos"><b>방문을 확인했습니다.</b> ${esc(spot(c.lat,c.lng))} · 오차 약 ${c.acc}m</p><button type="button" id="anud">가게 자리 조금 맞추기</button>
+ ${nb.length?`<div style="padding:0;border:0"><b>이미 등록된 가게인지 확인해 주세요</b><div class="fl" style="margin-top:8px">${nb.map(([d,p])=>`<button type="button" class="fi" data-o="${esc(p.id)}"><b>${esc(p.n)}</b><span class="sub">${esc(p.c)} · ${fd(d)}</span></button>`).join('')}</div></div>`:''}
+ <label>식당 이름<input id="an" required maxlength="60"></label><label>음식 종류<select id="ac">${ALLC.map(x=>`<option${top_==='cafe'&&x==='카페'?' selected':''}>${x}</option>`).join('')}</select></label><label>대표 메뉴 (여러 개는 쉼표로 구분)<input id="am" maxlength="150"></label><label>주소 (선택)<input id="aa" maxlength="120"></label><label>영업시간 (선택)<input id="ao" maxlength="80"></label><label>전화 (선택)<input id="at" maxlength="20" inputmode="tel"></label>
+ <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:700;padding:0 0 6px">누구에게 보일까요?</legend><label class="chk"><input type="radio" name="av" value="places" required><span>모두에게 공개<br><span class="sub">앱을 쓰는 모든 회원에게 보입니다.</span></span></label><label class="chk"><input type="radio" name="av" value="secP"><span>나만 아는 맛집<br><span class="sub">나에게만 보입니다.</span></span></label></fieldset><button class="pri">등록</button></form>`);$('detail').scrollTop=0;
+ $('anud').onclick=()=>{map.setView([at.lat,at.lng],18);pick(`지도를 움직여 가게 자리에 파란 표시를 맞추세요. 지금 계신 곳에서 ${HERE}m 안만 됩니다.`,x=>{const d=km(c.lat,c.lng,x.lat,x.lng)*1000;if(d>HERE)return toast(`지금 계신 곳에서 ${Math.round(d)}m 떨어져 있습니다. ${HERE}m 안에서 골라 주세요`);at={lat:x.lat,lng:x.lng};toast('가게 자리를 맞췄습니다')})};
+ $('af').onsubmit=async e=>{e.preventDefault();if(Date.now()-c.at>18e5){toast('확인한 지 30분이 지났습니다. 위치를 다시 확인합니다');return register()}const id='u'+(crypto.randomUUID?.()||Date.now()),to=document.querySelector('[name=av]:checked')?.value;const o={n:$('an').value.trim(),c:$('ac').value,m:$('am').value.trim(),a:$('aa').value.trim(),o:$('ao').value.trim(),t:$('at').value.trim(),lat:at.lat,lng:at.lng,uid:me,ts:Date.now(),acc:c.acc};if(!o.n||!to)return;const bt=e.submitter;if(bt)bt.disabled=true;
+  try{await store.put(to,id,o);merge();run();back=regMode==='list'?'list':'start';open(id);toast('맛집을 등록했습니다')}catch(x){toast(fail(x));if(bt)bt.disabled=false}}}
+$('add').onclick=register;
 
 let armed=null;
 $('detail').onclick=async e=>{const st=e.target.closest('.stars button');if(st){const g=st.closest('.stars'),v=+st.dataset.i;g.dataset.v=v;g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.i<=v);b.setAttribute('aria-pressed',+b.dataset.i===v)});return draft()}
@@ -15745,6 +15790,7 @@ $('detail').onclick=async e=>{const st=e.target.closest('.stars button');if(st){
  if(['aigo','aiform','seeall','seecafe','aiwide','airef','aipick','share','shareapp','rsvform','rsvcopy'].includes(a))return;
  if(!store)return toast('저장 공간을 연결하는 중입니다. 잠시 뒤 다시 눌러 주세요.');
  if(a==='report')return reportForm();
+ if(a==='movepick'&&cur?.user&&cur.uid===me){b.disabled=true;$('mvmsg').textContent='지금 위치를 확인하는 중입니다';return hereFix().then(c=>{moved={lat:c.lat,lng:c.lng};if($('mvmsg'))$('mvmsg').textContent=`새 위치를 정했습니다. 오차 약 ${c.acc}m`},x=>{if($('mvmsg')&&x!=='stop')$('mvmsg').textContent=hereWhy(x)}).finally(()=>b.disabled=false)}
  if(a==='movepick')return pick('이전한 새 위치에 파란 표시를 맞추세요.',c=>{moved=c;$('mvmsg').textContent='새 위치를 정했습니다. 예전 위치에서 직선 '+fd(km(cur.lat,cur.lng,c.lat,c.lng))+' 떨어진 곳입니다.'});
  if(FB&&fbAct(a,b,r))return;
  if(a==='write'){if(FB&&!fu)return askLogin('평점을 남기려면 로그인이 필요합니다.');const mine=FB&&reviews.find(x=>x.pid===cur.id&&x.uid===me);return write(mine)}if(a==='edit')return write(r);
@@ -15777,7 +15823,7 @@ function start(keep){if(!P.length)return;if(pickCb)endPick();mode='start';if(his
  const pk=(k)=>near(k).map(p=>[base(p)+rnd(p.id)*1.6-p.d*.05,p]).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]),f=pk('food'),fR=nearR,c=pk('cafe'),cR=nearR,wideMsg=r=>ref.rg?`${esc(ref.label)} 전체에서 골랐습니다.`:r>ai.R?`${ai.R}km 안에 없어 ${r}km까지 넓혀 찾았습니다.`:`${esc(ref.label)}에서 길로 약 ${ai.R}km 안입니다.`;if(FB&&!keep)needAgg([...f,...c]);
  if(keep&&document.activeElement?.id==='ask')return;
  panel(`<div class="hero"><p>오늘의 맛있는 발견</p><h2>${t} 어떤 맛이 당기시나요?</h2><p>${['추운 겨울, 뜨끈한 국물이 생각나는 때입니다.','꽃 피는 봄, 봄나물과 제철 주꾸미가 맛있는 때입니다.','더운 여름, 시원한 냉면과 막국수가 생각나는 때입니다.','선선한 가을, 전어와 꽃게가 맛있는 때입니다.'][Math.floor((new Date().getMonth()+1)%12/3)]}</p><p>${ref.rg?`${esc(ref.label)} 맛집을 찾아드립니다.`:`${esc(ref.label)}에서 가까운 곳부터 찾아드립니다.`}</p><form id="askf"><input id="ask" maxlength="80" placeholder="예: 천안역 근처 맛집 3km" aria-label="먹고 싶은 음식과 상황"><button class="pri">추천</button></form></div>
- <div>${locBox()}<div class="trio" style="margin-top:8px"><button data-x="crs">들렀다 가는 길</button><button data-x="dlv">배달 맛집</button></div></div>
+ <div>${locBox()}<div class="trio" style="margin-top:8px"><button data-x="crs">들렀다 가는 길</button><button data-x="dlv">배달 맛집</button><button data-x="reg" style="grid-column:1/-1">방문한 맛집 직접 등록</button></div></div>
  <div><h2 style="font-size:26px">누구와 함께하나요?</h2><div class="who" style="margin-top:12px">${WHO.map(w=>`<button data-w="${w[0]}"><span aria-hidden="true">${w[2]}</span>${w[1]}</button>`).join('')}</div></div>
  <div><div class="hd"><h2 style="font-size:26px">오늘의 추천 맛집</h2><button data-a="seeall">전체 보기</button></div><div class="pk" style="margin-bottom:8px">${(ref.rg?[]:RS).map(x=>`<button data-r="${x}" aria-pressed="${ai.R===x}">${x}km</button>`).join('')}</div><p class="sub">${wideMsg(fR)}</p><p class="sub" style="margin-bottom:8px">회원 평점, 공공 지정, 거리로 매일 새로 고릅니다.</p><div class="cards">${f.map(card).join('')}</div></div>
  <div><h2 style="font-size:26px">어떤 음식을 찾으세요?</h2><div class="pk" style="margin-top:12px">${CATS.slice(1,-1).map(x=>`<button data-cat="${x}">${x}</button>`).join('')}</div></div>
@@ -16043,7 +16089,7 @@ document.addEventListener('click',async e=>{const f=e.target.closest('[data-fi]'
  if(x==='fback')fnd.cancel();if(x==='fsd'){fnd.sd=b.dataset.v;fndShow()}
  if(x==='fme'){const F=fnd;if(F.o.meCb)return F.o.meCb();b.disabled=true;b.textContent='위치 확인 중';clearArea();start();await locate(true);if(mode==='start')start(true)}
  if(x==='fmap'){const F=fnd;pick('지도를 움직여 원하는 지점에 파란 표시를 맞추세요.',c=>F.cb({lat:c.lat,lng:c.lng,label:spot(c.lat,c.lng)}))}
- if(x==='aback')start();if(x==='full')setFull(!document.body.classList.contains('full'));if(x==='amore'){aiR.show=(aiR.show||20)+20;aiShow($('detail').scrollTop)}if(x==='rr'){ai.R=i;aiGo(true)}if(x==='askq'){const v=$('q').value.trim();$('q').value='';askGo(v)}if(x==='chome')start();if(x==='crs')C();if(x==='crsadd'){const p=byId.get(b.dataset.id)||cur;if(p)crsAdd(p)}
+ if(x==='reg'||x==='regre')register();if(x==='regno'){hereStop?.();regBack()}if(x==='aback')start();if(x==='full')setFull(!document.body.classList.contains('full'));if(x==='amore'){aiR.show=(aiR.show||20)+20;aiShow($('detail').scrollTop)}if(x==='rr'){ai.R=i;aiGo(true)}if(x==='askq'){const v=$('q').value.trim();$('q').value='';askGo(v)}if(x==='chome')start();if(x==='crs')C();if(x==='crsadd'){const p=byId.get(b.dataset.id)||cur;if(p)crsAdd(p)}
  if(x==='cdel'){crs.stops.splice(i,1);saveC();course(true)}if(x==='cup'){const s=crs.stops;[s[i-1],s[i]]=[s[i],s[i-1]];saveC();course(true)}if(x==='cclr'){crs={from:null,stops:[],to:null};saveC();course(true)}if(x==='ctox'){crs.to=null;saveC();course(true)}if(x==='cme'){crs.from=null;saveC();C()}
  if(x==='cfrom')finder('어디에서 출발하나요?',g=>{crs.from=pt(g);saveC();C()},{cancel:C,shop:1,meCb:()=>{crs.from=null;saveC();C()}});
  if(x==='cto')finder('최종 목적지는 어디인가요?',g=>{crs.to=pt(g);saveC();C()},{cancel:C,shop:1,me:false});
@@ -16051,7 +16097,7 @@ document.addEventListener('click',async e=>{const f=e.target.closest('[data-fi]'
  if(x==='dlv')delivery();if(x==='dset')finder('어디로 배달 받으시나요?',g=>{dst={lat:g.lat,lng:g.lng,label:g.label};LS.set('dst',dst);delivery()},{cancel:()=>delivery(),meCb:()=>{dst=null;LS.set('dst',null);delivery()}});
  if(x==='dme'){dst=null;LS.set('dst',null);delivery()}if(x==='dfree'){dFree=!dFree;delivery(true)}
  if(x==='djoin'){if(FB&&!fu)return askLogin('배달 가게로 신청하려면 로그인이 필요합니다.');reportForm('dlv')}
- if(x==='dfind'){goTop('food');toast('가게 이름을 검색해 누른 뒤, 배달 칸에서 신청해 주세요. 없으면 맛집 추가로 먼저 등록하세요.');$('q').focus()}});
+ if(x==='dfind'){goTop('food');toast('가게 이름을 검색해 누른 뒤, 배달 칸에서 신청해 주세요. 없으면 가게에서 맛집 추가로 먼저 등록하세요.');$('q').focus()}});
 
 /* 시작 */
 function clearArea0(){ref=my?{lat:my.lat,lng:my.lng,label:'마지막 위치',at:my.at}:{lat:37.342,lng:127.9197,label:'원주시청'};LS.set('ref',ref)}
